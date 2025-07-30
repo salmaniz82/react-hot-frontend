@@ -1,0 +1,349 @@
+* {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Montserrat", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  font-style: normal;
+}
+
+#root {
+  margin: 0 auto;
+  text-align: center;
+}
+
+.logo {
+  height: 6em;
+  padding: 1.5em;
+  will-change: filter;
+  transition: filter 300ms;
+}
+.logo:hover {
+  filter: drop-shadow(0 0 2em #646cffaa);
+}
+.logo.react:hover {
+  filter: drop-shadow(0 0 2em #61dafbaa);
+}
+
+@keyframes logo-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  a:nth-of-type(2) .logo {
+    animation: logo-spin infinite 20s linear;
+  }
+}
+
+.card {
+  padding: 2em;
+}
+
+.read-the-docs {
+  color: #888;
+}
+
+.list-no-bullets {
+  list-style: none;
+}
+
+.list-inline {
+  display: block;
+  list-style: none;
+}
+
+.done {
+  color: green;
+}
+.pending {
+  color: red;
+}
+
+.todo-item {
+  display: flex;
+  justify-content: space-between;
+  max-width: 600px;
+
+  margin: 0 auto;
+}
+
+input[name="newTodo"] {
+  font-size: 18px;
+}
+
+header {
+  border-bottom: 1px solid rgba(128, 128, 128, 0.5);
+}
+
+.main-navigation {
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.main-navigation > li {
+  margin-right: 10px;
+}
+
+.main-navigation > li a {
+  font-size: 16px;
+  text-decoration: none;
+  transition: color 0.3s ease-in-out;
+}
+.main-navigation > li a:hover {
+  color: #ffcc55;
+}
+
+main {
+  padding: 20px 20px;
+}
+
+.pt-10 {
+  padding-top: 10;
+}
+.pt-20 {
+  padding-top: 20;
+}
+.pt-30 {
+  padding-top: 30;
+}
+.pt-40 {
+  padding-top: 40;
+}
+.pt-50 {
+  padding-top: 50;
+}
+
+.mx-auto {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.dices {
+  border: 1px solid red;
+  max-width: 400px;
+  display: grid;
+  grid-template: auto / repeat(5, 1fr);
+  place-items: center;
+  gap: 5px;
+  padding: 20px;
+}
+
+.dices .dice {
+  width: 20px;
+  height: 20px;
+  padding: 20px;
+  background-color: #e7e7ce;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 800;
+  border-radius: 8px;
+  user-select: none;
+}
+
+.dice.hold {
+  background-color: greenyellow;
+}
+
+.kanban-board {
+  display: flex;
+  justify-content: space-evenly;
+  padding: 10px;
+  background-color: #f5f5f5;
+}
+
+.taskColums {
+  padding: 20px;
+  margin-top: 20px;
+}
+.taskColums h4 {
+  margin-bottom: 30px;
+  user-select: none;
+}
+
+.task-item {
+  border: 1px dashed rgba(100, 100, 100, 0.5);
+  padding: 5px 10px;
+  margin-bottom: 5px;
+  font-size: 14px;
+  cursor: move;
+  user-select: none;
+  font-weight: 600;
+  border-radius: 8px;
+}
+
+.taskColums.backlog {
+  background-color: rgba(100, 100, 100, 0.12);
+}
+
+.taskColums.backlog .task-item {
+  background-color: rgba(100, 100, 100, 0.35);
+  color: #333;
+}
+
+.taskColums.backlog h4 {
+  color: #333;
+  border-bottom: 1px solid currentColor;
+}
+
+.taskColums.todo {
+  background-color: rgba(244, 67, 54, 0.12);
+}
+
+.taskColums.todo .task-item {
+  background-color: rgba(244, 67, 54, 0.25);
+  color: rgba(244, 67, 54, 1);
+}
+
+.taskColums.todo h4 {
+  color: rgba(244, 67, 54, 1);
+  border-bottom: 1px solid currentColor;
+}
+
+.taskColums.in-progress {
+  background-color: rgba(63, 81, 181, 0.25);
+}
+
+.taskColums.in-progress .task-item {
+  background-color: rgba(63, 81, 181, 0.5);
+  color: navy;
+}
+
+.taskColums.in-progress h4 {
+  color: navy;
+  border-bottom: 1px solid currentColor;
+}
+
+.taskColums.completed {
+  background-color: rgba(139, 195, 74, 0.25);
+}
+
+.taskColums.completed .task-item {
+  background-color: rgba(139, 195, 74, 0.5);
+  color: green;
+}
+
+.taskColums.completed h4 {
+  color: green;
+  border-bottom: 1px solid currentColor;
+}
+
+header {
+  background-color: #141a1c;
+}
+
+header ul li a {
+  color: #fff;
+}
+
+footer {
+  background-color: #c5c5c5;
+  padding: 10px 20px;
+}
+
+.layoutWRapper {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+main {
+  flex: 1;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+}
+
+.authButton {
+  padding: 8px 16px;
+  background-color: #333;
+  color: #fff;
+  text-transform: uppercase;
+  font-size: 20px;
+  margin-top: 20px;
+}
+
+#main-logo {
+  background-color: #ffcc55;
+  color: #333;
+  padding: 10px 20px;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.header-right {
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  padding: 10px;
+}
+
+.header-right a {
+  color: pink;
+}
+
+.dfx-fields {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.dfx-fields input[type="text"],
+.dfx-fields input[type="password"],
+.dfx-fields input[type="email"] {
+  width: 100%;
+  font-size: 18px;
+}
+
+.dfx-fields label {
+  width: 160px;
+  text-align: right;
+}
+
+.dfx-fields > div {
+  display: flex;
+  flex-direction: column;
+}
+
+.sm-form {
+  max-width: 400px;
+  margin: 0 auto;
+  padding-top: 100px;
+}
+
+.authLinksSeperator {
+  display: inline-block;
+  padding-left: 10px;
+  padding-right: 10px;
+}
+
+label.pass {
+}
+label.fail {
+  color: red;
+}
+
+.error-labels {
+  color: rgb(178, 16, 16);
+  font-size: 14px;
+  display: inline-block;
+  width: 100%;
+  text-align: right;
+}
+
+.todo-del-btn {
+  cursor: pointer;
+  display: inline-block;
+}
+.todo-del-btn:hover {
+  color: #f92f60;
+}
