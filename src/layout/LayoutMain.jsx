@@ -28,25 +28,16 @@ export default function LayoutMain() {
           </li>
 
           <li>
-            <Link to="/context">CONTEXT</Link>
+            <Link to="/todoreducer">Todo Reducer</Link>
           </li>
-          <li>
-            <Link to="/effect">useEffect</Link>
-          </li>
-          <li>
-            <Link to="/test">TEST</Link>
-          </li>
-          <li>
-            <Link to="/p2c">P2C</Link>
-          </li>
-          <li>
-            <Link to="/optimax">OPTIMAX</Link>
-          </li>
+
+          <li></li>
         </ul>
         <div className="header-right">
           {auth.isLoggedIn ? (
             <>
               hey {auth.user.username}, | <Link to="/logout">Logout</Link>
+              <Link to="/context">Profilt</Link>
             </>
           ) : (
             <>

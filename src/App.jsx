@@ -12,11 +12,9 @@ import Todo from "./Todo";
 import DiceGame from "./DiceGame";
 import DndNative from "./DndNative";
 import Login from "./Login";
-import Test from "./Test";
-import ParentToChild from "./Ptc";
 import Logout from "./Logout";
 import Register from "./Register";
-import Optimax from "./Optimax";
+import Todoreducer from "./Todoreducer";
 
 export default function App() {
   return (
@@ -31,9 +29,7 @@ export default function App() {
         <Route path="/register" element={<Register />} />
         <Route path="/login" element={<Login />} />
         <Route path="/logout" element={<Logout />} />
-        <Route path="/test" element={<Test />} />
-        <Route path="/p2c" element={<ParentToChild />} />
-        <Route path="/optimax" element={<Optimax />} />
+        <Route path="/todoreducer" element={<Todoreducer />} />
       </Route>
       <Route path="*" element={<Notfound />} />
     </Routes>

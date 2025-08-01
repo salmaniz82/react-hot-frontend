@@ -271,6 +271,11 @@ header {
   font-size: 20px;
   margin-top: 20px;
 }
+.todoBtn {
+  padding: 3px;
+  font-size: 16px;
+  cursor: pointer;
+}
 
 #main-logo {
   background-color: #ffcc55;
@@ -346,4 +351,8 @@ label.fail {
 }
 .todo-del-btn:hover {
   color: #f92f60;
+}
+
+.todo-list {
+  padding-top: 20px;
 }

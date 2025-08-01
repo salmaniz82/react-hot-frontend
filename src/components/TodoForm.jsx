@@ -10,7 +10,7 @@ const TodoForm = ({ onAddTodoTrigger }) => {
     <div>
       <form action={dispatchAddTodo}>
         <input type="text" name="newTodo" placeholder="add your todo here" />
-        <button>ADD TODO</button>
+        <button className="authButton todoBtn">ADD TODO</button>
       </form>
     </div>
   );

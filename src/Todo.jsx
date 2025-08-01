@@ -12,8 +12,6 @@ export default function Todo() {
 
   const [todos, setTodos] = useState([]);
 
-  const [todoDispatcher, setTodoDispatcher] = useState("");
-
   /* fetch initial todos*/
   useEffect(() => {
     const fetchTodos = async () => {
@@ -66,15 +64,12 @@ export default function Todo() {
       });
       const newTodo = response?.data?.data;
       setTodos((prevTodos) => [...prevTodos, newTodo]);
-      setTodoDispatcher((prev) => "");
     } catch (error) {
-      console.log("some error has occured", error);
       setTodos((prev) => prev.filter((todo) => todo._id !== tempId));
     }
   }
 
   const onAddTodoTrigger = (newTodo) => {
-    console.log("ran add trigger", newTodo);
     setTodoDispatcher((prev) => newTodo);
   };
 

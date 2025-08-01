@@ -10,17 +10,19 @@ const TodoList = ({
   const [optimisticTodos, updateOptimisticTodos] = useOptimistic(
     todos,
     (state, action) => {
-      switch (action.type) {
+      const { type, payload } = action;
+
+      switch (type) {
         case "add":
-          return [...state, { ...action.payload }];
+          return [...state, { ...payload }];
 
         case "delete":
-          return state.filter((todo) => todo._id !== action.payload.id);
+          return state.filter((todo) => todo._id !== payload.id);
 
         case "update":
           return state.map((todo) =>
             todo._id === action.payload.id
-              ? { ...todo, status: action.payload.status }
+              ? { ...todo, status: payload.status }
               : todo
           );
 
@@ -75,7 +77,7 @@ const TodoList = ({
   };
 
   return (
-    <ul className="list-inline">
+    <ul className="list-inline todo-list">
       {optimisticTodos.length > 0 ? (
         optimisticTodos.map((todo) => {
           return (
