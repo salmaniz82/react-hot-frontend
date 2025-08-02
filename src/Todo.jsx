@@ -7,16 +7,12 @@ export default function Todo() {
   // todo state and server calls
   const { todos, addTodo, deleteTodo, toggleTodo } = useTodos();
 
-  console.log("todos", todos);
-
-  // passing real todo state to optimistic hooks
-
   const {
     optimisticTodos,
     optimisticAddHandler,
     optimisticDeleteHandler,
     optimisticToggleHandler,
-  } = useOptimisticTodos(todos, addTodo, deleteTodo, toggleTodo);
+  } = useOptimisticTodos({ todos, addTodo, deleteTodo, toggleTodo });
 
   return (
     <>

@@ -1,14 +1,13 @@
-const TodoForm = ({ onAddTodoTrigger }) => {
-  const dispatchAddTodo = (formData) => {
+const TodoForm = ({ optimisticAddHandler }) => {
+  const addNewTodoHandler = async (formData) => {
     const newTodo = formData.get("newTodo");
-    if (!newTodo) return;
 
-    onAddTodoTrigger(newTodo);
+    optimisticAddHandler(newTodo);
   };
 
   return (
     <div>
-      <form action={dispatchAddTodo}>
+      <form action={addNewTodoHandler}>
         <input type="text" name="newTodo" placeholder="add your todo here" />
         <button className="authButton todoBtn">ADD TODO</button>
       </form>
