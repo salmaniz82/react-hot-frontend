@@ -1,88 +1,31 @@
-import { useState, useEffect } from "react";
-import useAxiosPrivate from "./axios/axiosPrivate";
-import TodoList from "./components/TodoList";
-import TodoForm from "./components/TodoForm";
-
-/*
-import { DEV_API_URL } from "./utils.js";
-*/
+import useOptimisticTodos from "./hooks/todos/useOptimisticTodos.js";
+import useTodos from "./hooks/todos/useTodos.js";
+import TodoForm from "./components/TodoForm.jsx";
+import TodoList from "./components/TodoList.jsx";
 
 export default function Todo() {
-  const axiosInstance = useAxiosPrivate();
+  // todo state and server calls
+  const { todos, addTodo, deleteTodo, toggleTodo } = useTodos();
 
-  const [todos, setTodos] = useState([]);
+  console.log("todos", todos);
 
-  /* fetch initial todos*/
-  useEffect(() => {
-    const fetchTodos = async () => {
-      try {
-        const todoRequest = await axiosInstance.get("/todos");
-        const todoResult = todoRequest.data;
-        setTodos(todoResult.data);
-      } catch (error) {
-        console.log("error", error.message);
-      }
-    };
+  // passing real todo state to optimistic hooks
 
-    fetchTodos();
-  }, []);
-
-  async function toggleTodo(todoId, todoStatus) {
-    const updatedStatus = !todoStatus;
-
-    try {
-      const response = await axiosInstance.put(`/todos/${todoId}`, {
-        status: updatedStatus,
-      });
-      const confirmedTodo = response?.data?.data;
-
-      setTodos((prevTodo) =>
-        prevTodo.map((todo) =>
-          todo._id === todoId ? { ...todo, status: confirmedTodo.status } : todo
-        )
-      );
-    } catch (error) {
-      console.error("Error updating status:", error.message);
-    }
-  }
-
-  async function deleteTodo(todoId) {
-    try {
-      const response = await axiosInstance.delete(`todos/${todoId}`);
-      setTodos((prevTodos) => prevTodos.filter((todo) => todo._id !== todoId));
-    } catch (error) {
-      console.log(error.message);
-    }
-  }
-
-  async function addTodo(todoTitle, tempId) {
-    console.log("tempid", tempId);
-
-    try {
-      const response = await axiosInstance.post(`/todos`, {
-        title: todoTitle,
-      });
-      const newTodo = response?.data?.data;
-      setTodos((prevTodos) => [...prevTodos, newTodo]);
-    } catch (error) {
-      setTodos((prev) => prev.filter((todo) => todo._id !== tempId));
-    }
-  }
-
-  const onAddTodoTrigger = (newTodo) => {
-    setTodoDispatcher((prev) => newTodo);
-  };
+  const {
+    optimisticTodos,
+    optimisticAddHandler,
+    optimisticDeleteHandler,
+    optimisticToggleHandler,
+  } = useOptimisticTodos(todos, addTodo, deleteTodo, toggleTodo);
 
   return (
     <>
-      <h1>TODO: OPTIMISTIC</h1>
-      <TodoForm onAddTodoTrigger={onAddTodoTrigger} />
+      <h1>TODO: OPTIMISTIC with hooks refactored</h1>
+      <TodoForm optimisticAddHandler={optimisticAddHandler} />
       <TodoList
-        todos={todos}
-        toggleTodo={toggleTodo}
-        deleteTodo={deleteTodo}
-        addTodo={addTodo}
-        todoDispatcher={todoDispatcher}
+        optimisticTodos={optimisticTodos}
+        optimisticToggleHandler={optimisticToggleHandler}
+        optimisticDeleteHandler={optimisticDeleteHandler}
       />
     </>
   );
