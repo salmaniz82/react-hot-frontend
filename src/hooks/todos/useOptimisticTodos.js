@@ -1,6 +1,6 @@
 import { useOptimistic, startTransition } from "react";
 
-const useOptimisticTodos = ({ todos, addTodo, deleteTodo, toggleTodo }) => {
+const useOptimisticTodos = (todos, addTodo, deleteTodo, toggleTodo) => {
   const [optimisticTodos, updateOptimisticTodos] = useOptimistic(
     todos,
     (state, action) => {

@@ -12,7 +12,7 @@ export default function Todo() {
     optimisticAddHandler,
     optimisticDeleteHandler,
     optimisticToggleHandler,
-  } = useOptimisticTodos({ todos, addTodo, deleteTodo, toggleTodo });
+  } = useOptimisticTodos(todos, addTodo, deleteTodo, toggleTodo);
 
   return (
     <>
