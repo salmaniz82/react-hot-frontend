@@ -1,6 +1,8 @@
 import { useState, useEffect } from "react";
 import useAxiosPrivate from "../../axios/axiosPrivate.js";
 
+console.log("hello from useTodos");
+
 function useTodos() {
   const axiosInstance = useAxiosPrivate();
   const [todos, setTodos] = useState([]);
@@ -11,6 +13,9 @@ function useTodos() {
       try {
         const todoRequest = await axiosInstance.get("/todos");
         const todoResult = todoRequest.data;
+
+        console.log("todoResult", todoResult);
+
         setTodos(todoResult.data);
       } catch (error) {
         console.log("error", error.message);

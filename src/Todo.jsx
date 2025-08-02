@@ -1,27 +1,19 @@
 import useOptimisticTodos from "./hooks/todos/useOptimisticTodos.js";
-import useTodos from "./hooks/todos/useTodos.js";
 import TodoForm from "./components/TodoForm.jsx";
 import TodoList from "./components/TodoList.jsx";
 
 export default function Todo() {
-  // todo state and server calls
-  const { todos, addTodo, deleteTodo, toggleTodo } = useTodos();
-
-  const {
-    optimisticTodos,
-    optimisticAddHandler,
-    optimisticDeleteHandler,
-    optimisticToggleHandler,
-  } = useOptimisticTodos(todos, addTodo, deleteTodo, toggleTodo);
+  const { optimisticTodos, addHandler, deleteHandler, toggleHandler } =
+    useOptimisticTodos();
 
   return (
     <>
-      <h1>TODO: OPTIMISTIC with hooks refactored</h1>
-      <TodoForm optimisticAddHandler={optimisticAddHandler} />
+      <h1>TODOS - flexible with hooks refactored</h1>
+      <TodoForm todoAddHandler={addHandler} />
       <TodoList
-        optimisticTodos={optimisticTodos}
-        optimisticToggleHandler={optimisticToggleHandler}
-        optimisticDeleteHandler={optimisticDeleteHandler}
+        todos={optimisticTodos}
+        toggleHandler={toggleHandler}
+        deleteHandler={deleteHandler}
       />
     </>
   );

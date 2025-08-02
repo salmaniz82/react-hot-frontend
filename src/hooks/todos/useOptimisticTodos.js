@@ -1,6 +1,9 @@
 import { useOptimistic, startTransition } from "react";
+import useTodos from "./useTodos.js";
 
-const useOptimisticTodos = (todos, addTodo, deleteTodo, toggleTodo) => {
+const useOptimisticTodos = () => {
+  const { todos, addTodo, deleteTodo, toggleTodo } = useTodos();
+
   const [optimisticTodos, updateOptimisticTodos] = useOptimistic(
     todos,
     (state, action) => {
@@ -26,7 +29,7 @@ const useOptimisticTodos = (todos, addTodo, deleteTodo, toggleTodo) => {
     }
   );
 
-  const optimisticAddHandler = async (todoTitle) => {
+  const addHandler = async (todoTitle) => {
     console.log("opt add ran", todoTitle);
 
     if (!todoTitle) return; // simple guard
@@ -44,7 +47,7 @@ const useOptimisticTodos = (todos, addTodo, deleteTodo, toggleTodo) => {
     });
   };
 
-  const optimisticDeleteHandler = async (id) => {
+  const deleteHandler = async (id) => {
     const action = { type: "delete", payload: { id: id } };
 
     startTransition(async () => {
@@ -53,7 +56,7 @@ const useOptimisticTodos = (todos, addTodo, deleteTodo, toggleTodo) => {
     });
   };
 
-  const optimisticToggleHandler = (id, status) => {
+  const toggleHandler = (id, status) => {
     const action = { type: "update", payload: { id: id, status: !status } };
 
     try {
@@ -68,9 +71,9 @@ const useOptimisticTodos = (todos, addTodo, deleteTodo, toggleTodo) => {
 
   return {
     optimisticTodos,
-    optimisticAddHandler,
-    optimisticDeleteHandler,
-    optimisticToggleHandler,
+    addHandler,
+    deleteHandler,
+    toggleHandler,
   };
 };
 

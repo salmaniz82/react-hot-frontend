@@ -1,8 +1,8 @@
-const TodoForm = ({ optimisticAddHandler }) => {
+const TodoForm = ({ todoAddHandler }) => {
   const addNewTodoHandler = async (formData) => {
     const newTodo = formData.get("newTodo");
 
-    optimisticAddHandler(newTodo);
+    todoAddHandler(newTodo);
   };
 
   return (
