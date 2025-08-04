@@ -31,6 +31,10 @@ export default function LayoutMain() {
             <Link to="/todoreducer">Todo Reducer</Link>
           </li>
 
+          <li>
+            <Link to="/dashboard">Dashboard</Link>
+          </li>
+
           <li></li>
         </ul>
         <div className="header-right">

@@ -10,7 +10,9 @@ import Register from "./Register";
 import Todoreducer from "./Todoreducer";
 import Notfound from "./NotFound";
 import "./App.css";
-import Profile from "./Context";
+import Profile from "./Profile";
+import Dashboard from "./Dashboard";
+import ProtectedRoutes from "./ProtectedRoutes";
 
 const router = createBrowserRouter([
   {
@@ -18,14 +20,27 @@ const router = createBrowserRouter([
     element: <LayoutMain />,
     children: [
       { index: true, element: <Home /> },
-      { path: "todo", element: <Todo /> },
+
       { path: "dice-game", element: <DiceGame /> },
       { path: "dnd-native", element: <DndNative /> },
-      { path: "profile", element: <Profile /> },
+
       { path: "register", element: <Register /> },
       { path: "login", element: <Login /> },
       { path: "logout", element: <Logout /> },
       { path: "todoreducer", element: <Todoreducer /> },
+
+      {
+        element: <ProtectedRoutes allowedRoles={["admin", "member", "user"]} />,
+        children: [{ path: "dashboard", element: <Dashboard /> }],
+      },
+
+      {
+        element: <ProtectedRoutes simpleAuth={true} />,
+        children: [
+          { path: "todo", element: <Todo /> },
+          { path: "profile", element: <Profile /> },
+        ],
+      },
     ],
   },
   {
