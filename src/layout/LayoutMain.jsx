@@ -37,12 +37,12 @@ export default function LayoutMain() {
           {auth.isLoggedIn ? (
             <>
               hey {auth.user.username}, | <Link to="/logout">Logout</Link>
-              <Link to="/context">Profilt</Link>
+              <Link to="/profile"> Profile </Link>
             </>
           ) : (
             <>
               <Link to="/login">Login</Link>
-              <span className="authLinksSeperator">|</span>
+              <span className="authLinksSeperator">| </span>
               <Link to="/register">Register</Link>
             </>
           )}

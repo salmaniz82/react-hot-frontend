@@ -1,6 +1,6 @@
 import useAuth from "./context/useAuth";
 
-export default function Context() {
+export default function Profile() {
   const { auth } = useAuth();
 
   return (

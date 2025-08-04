@@ -9,8 +9,8 @@ import Logout from "./Logout";
 import Register from "./Register";
 import Todoreducer from "./Todoreducer";
 import Notfound from "./NotFound";
-import Context from "./Context";
 import "./App.css";
+import Profile from "./Context";
 
 const router = createBrowserRouter([
   {
@@ -21,7 +21,7 @@ const router = createBrowserRouter([
       { path: "todo", element: <Todo /> },
       { path: "dice-game", element: <DiceGame /> },
       { path: "dnd-native", element: <DndNative /> },
-      { path: "context", element: <Context /> },
+      { path: "profile", element: <Profile /> },
       { path: "register", element: <Register /> },
       { path: "login", element: <Login /> },
       { path: "logout", element: <Logout /> },
