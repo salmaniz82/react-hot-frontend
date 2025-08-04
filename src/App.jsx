@@ -1,11 +1,9 @@
-import "./App.css";
-
-import Notfound from "./NotFound";
-import Context from "./Context";
-import Effect from "./Effect";
-
-import { Routes, Route } from "react-router";
-
+import {
+  Route,
+  RouterProvider,
+  createBrowserRouter,
+  createRoutesFromElements,
+} from "react-router";
 import LayoutMain from "./layout/LayoutMain";
 import Home from "./Home";
 import Todo from "./Todo";
@@ -15,10 +13,14 @@ import Login from "./Login";
 import Logout from "./Logout";
 import Register from "./Register";
 import Todoreducer from "./Todoreducer";
+import Notfound from "./NotFound";
+import Context from "./Context";
+import Effect from "./Effect";
+import "./App.css";
 
-export default function App() {
-  return (
-    <Routes>
+const router = createBrowserRouter(
+  createRoutesFromElements(
+    <>
       <Route element={<LayoutMain />}>
         <Route path="/" element={<Home />} />
         <Route path="/todo" element={<Todo />} />
@@ -32,6 +34,10 @@ export default function App() {
         <Route path="/todoreducer" element={<Todoreducer />} />
       </Route>
       <Route path="*" element={<Notfound />} />
-    </Routes>
-  );
+    </>
+  )
+);
+
+export default function App() {
+  return <RouterProvider router={router} />;
 }
