@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import axiosInstance from "./axiosInstance";
-import useAuth from "../context/useAuth";
+import useAuth from "../hooks/useAuth.js";
 
 export default function useAxiosPrivate() {
   const { auth, setAuth } = useAuth();

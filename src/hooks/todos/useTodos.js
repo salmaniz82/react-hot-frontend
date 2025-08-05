@@ -1,5 +1,7 @@
 import { useState, useEffect } from "react";
 import useAxiosPrivate from "../../axios/axiosPrivate.js";
+import { toast } from "react-toastify";
+import axios from "axios";
 
 function useTodos() {
   const axiosInstance = useAxiosPrivate();
@@ -12,6 +14,7 @@ function useTodos() {
         setTodos(todoResult.data);
       } catch (error) {
         console.log("error", error.message);
+        toast.error(error.message);
       }
     };
     fetchTodos();
@@ -29,8 +32,10 @@ function useTodos() {
           todo._id === todoId ? { ...todo, status: confirmedTodo.status } : todo
         )
       );
+      toast.success(response?.data?.message || "updated");
     } catch (error) {
       console.error("Error updating status:", error.message);
+      toast.error(error.message);
     }
   }
 
@@ -39,7 +44,13 @@ function useTodos() {
       const response = await axiosInstance.delete(`todos/${todoId}`);
       setTodos((prevTodos) => prevTodos.filter((todo) => todo._id !== todoId));
     } catch (error) {
-      console.log(error.message);
+      if (axios.isAxiosError(error)) {
+        const toastMessage =
+          error.response?.data?.message ?? "failed to delete";
+        toast.error(toastMessage);
+      }
+
+      console.log(error);
     }
   }
 
@@ -52,6 +63,7 @@ function useTodos() {
       setTodos((prevTodos) => [...prevTodos, newTodo]);
     } catch (error) {
       setTodos((prev) => prev.filter((todo) => todo._id !== tempId));
+      toast.error(error.message);
     }
   }
   return { todos, addTodo, deleteTodo, toggleTodo };

@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
-import useAuth from "./context/useAuth";
+
 import { useNavigate } from "react-router";
 import useAxiosPrivate from "./axios/axiosPrivate";
+import useAuth from "./hooks/useAuth";
 
 export default function Logout() {
   const { auth, setAuth } = useAuth();
@@ -24,7 +25,7 @@ export default function Logout() {
         localStorage.clear("isLoggeIn");
 
         setLoggedOut(true);
-        navigate("/");
+        navigate("/login");
       } catch (error) {
         console.log("Logout error:", error.message);
       }

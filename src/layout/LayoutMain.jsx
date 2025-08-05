@@ -2,6 +2,8 @@ import { Outlet, Link } from "react-router";
 import { AuthContext } from "../context/AuthContext.jsx";
 import { useContext } from "react";
 
+import { ToastContainer } from "react-toastify";
+
 export default function LayoutMain() {
   const { auth, setAuth } = useContext(AuthContext);
 
@@ -55,6 +57,7 @@ export default function LayoutMain() {
 
       <main>
         <Outlet />
+        <ToastContainer position="top-right" />
       </main>
 
       <footer>THIS IS THE FOOTER OF THE APP</footer>

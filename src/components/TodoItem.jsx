@@ -1,10 +1,7 @@
-import { usePermissions } from "../context/usePermissions";
+import { usePermissions } from "../hooks/usePermissions.js";
 
 const TodoItem = ({ todo, toggleHandler, deleteHandler }) => {
-  const { hasRole, isRole } = usePermissions();
-
-  console.log("hasRole: user | admin", hasRole("user", "admin"));
-  console.log("isRole user", isRole("user"));
+  const { hasRole, isRole, isOwner } = usePermissions();
 
   return (
     <li>
@@ -31,7 +28,7 @@ const TodoItem = ({ todo, toggleHandler, deleteHandler }) => {
         <div className="todoDetail">{todo.title}</div>
 
         <div>
-          {isRole("admin") ? (
+          {isRole("admin") || isOwner(todo.createdBy) || true ? (
             <div
               onClick={() => deleteHandler(todo._id)}
               className="todo-del-btn"
@@ -39,7 +36,7 @@ const TodoItem = ({ todo, toggleHandler, deleteHandler }) => {
               ❌
             </div>
           ) : (
-            <span className="text-muted">ADMIN ONLY</span>
+            <span className="text-muted">ACCESS DENIED</span>
           )}
         </div>
       </div>

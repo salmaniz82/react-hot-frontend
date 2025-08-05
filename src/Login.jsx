@@ -1,6 +1,7 @@
 import useAxiosPrivate from "./axios/axiosPrivate";
-import useAuth from "./context/useAuth";
+
 import { useNavigate } from "react-router";
+import useAuth from "./hooks/useAuth.js";
 
 export default function Login() {
   const { auth, setAuth } = useAuth();
@@ -26,9 +27,7 @@ export default function Login() {
 
       localStorage.setItem("isLoggedIn", "true");
 
-      /*
-      navigate("/context");
-      */
+      navigate("/todo");
     } catch (error) {
       console.log(error);
     }

@@ -1,5 +1,5 @@
 import { Navigate, Outlet } from "react-router";
-import useAuth from "./context/useAuth";
+import useAuth from "./hooks/useAuth.js";
 
 const ProtectedRoutes = ({ allowedRoles = null, simpleAuth = null }) => {
   const { auth } = useAuth();

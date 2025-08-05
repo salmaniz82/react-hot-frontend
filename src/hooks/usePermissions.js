@@ -21,10 +21,10 @@ const usePermissions = () => {
     return userRoles.includes(role);
   }
 
-  function isOwner(userId) {
+  function isOwner(creatorId) {
     if (!loggedIN()) return false;
 
-    return auth.user.id === userId ? true : false;
+    return auth.user.id === creatorId ? true : false;
   }
 
   return { hasRole, isRole, isOwner };
