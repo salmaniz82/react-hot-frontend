@@ -2,11 +2,14 @@ import useAxiosPrivate from "./axios/axiosPrivate";
 
 import { useNavigate } from "react-router";
 import useAuth from "./hooks/useAuth.js";
+import useAccessTokenRef from "./axios/accessTokenRef.js";
 
 export default function Login() {
   const { auth, setAuth } = useAuth();
   const axiosInstance = useAxiosPrivate();
   const navigate = useNavigate();
+
+  const accessTokenRef = useAccessTokenRef();
 
   async function handleLogin(formData) {
     const email = formData.get("email");
@@ -18,6 +21,8 @@ export default function Login() {
       const request = await axiosInstance.post("/auth/login", requestPayload);
       const response = request.data;
       const { accessToken, user } = response;
+
+      accessTokenRef.current = accessToken;
 
       setAuth((prevAuth) => ({
         isLoggedIn: true,

@@ -2,10 +2,14 @@ import { useState, useEffect } from "react";
 import useAxiosPrivate from "../../axios/axiosPrivate.js";
 import { toast } from "react-toastify";
 import axios from "axios";
+import useAuth from "../useAuth.js";
 
 function useTodos() {
   const axiosInstance = useAxiosPrivate();
   const [todos, setTodos] = useState([]);
+
+  const { auth } = useAuth();
+
   useEffect(() => {
     const fetchTodos = async () => {
       try {
@@ -57,7 +61,7 @@ function useTodos() {
   async function addTodo(todoTitle, tempId) {
     try {
       const response = await axiosInstance.post(`/todos`, {
-        title: todoTitle,
+        title: `${todoTitle} - ${auth.user.email}`,
       });
       const newTodo = response?.data?.data;
       setTodos((prevTodos) => [...prevTodos, newTodo]);

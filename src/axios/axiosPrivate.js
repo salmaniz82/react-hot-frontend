@@ -1,10 +1,19 @@
 import { useEffect, useRef } from "react";
 import axiosInstance from "./axiosInstance";
 import useAuth from "../hooks/useAuth.js";
+import useAccessTokenRef from "./accessTokenRef.js";
 
 export default function useAxiosPrivate() {
   const { auth, setAuth } = useAuth();
+  /*
   const accessTokenRef = useRef(auth.accessToken);
+  */
+
+  const accessTokenRef = useAccessTokenRef();
+
+  accessTokenRef.current = auth.accessToken;
+
+  console.log("accessTokenRef from axios private", accessTokenRef.current);
 
   // Keep ref updated with latest access token
   useEffect(() => {
