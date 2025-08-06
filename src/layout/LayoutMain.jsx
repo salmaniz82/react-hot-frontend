@@ -56,7 +56,6 @@ export default function LayoutMain() {
       </header>
 
       <main>
-        <div>accessToken: {auth.accessToken}</div>
         <Outlet />
         <ToastContainer position="top-right" />
       </main>
