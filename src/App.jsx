@@ -30,7 +30,7 @@ const router = createBrowserRouter([
       { path: "todoreducer", element: <Todoreducer /> },
 
       {
-        element: <ProtectedRoutes allowedRoles={["admin", "member", "user"]} />,
+        element: <ProtectedRoutes allowedRoles={["admin"]} />,
         children: [{ path: "dashboard", element: <Dashboard /> }],
       },
 

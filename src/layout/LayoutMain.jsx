@@ -3,9 +3,12 @@ import { AuthContext } from "../context/AuthContext.jsx";
 import { useContext } from "react";
 
 import { ToastContainer } from "react-toastify";
+import { usePermissions } from "../hooks/usePermissions.js";
 
 export default function LayoutMain() {
   const { auth, setAuth } = useContext(AuthContext);
+
+  const { isRole } = usePermissions();
 
   console.log(auth);
 
@@ -33,9 +36,11 @@ export default function LayoutMain() {
             <Link to="/todoreducer">Todo Reducer</Link>
           </li>
 
-          <li>
-            <Link to="/dashboard">Dashboard</Link>
-          </li>
+          {isRole("admin") && (
+            <li>
+              <Link to="/dashboard">Dashboard</Link>
+            </li>
+          )}
 
           <li></li>
         </ul>
