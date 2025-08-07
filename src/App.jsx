@@ -28,6 +28,7 @@ const router = createBrowserRouter([
       { path: "login", element: <Login /> },
       { path: "logout", element: <Logout /> },
       { path: "todoreducer", element: <Todoreducer /> },
+      { path: "todo", element: <Todo /> },
 
       {
         element: <ProtectedRoutes allowedRoles={["admin"]} />,
@@ -36,10 +37,7 @@ const router = createBrowserRouter([
 
       {
         element: <ProtectedRoutes simpleAuth={true} />,
-        children: [
-          { path: "todo", element: <Todo /> },
-          { path: "profile", element: <Profile /> },
-        ],
+        children: [{ path: "profile", element: <Profile /> }],
       },
     ],
   },

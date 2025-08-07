@@ -40,6 +40,7 @@ export default function Login() {
 
   return (
     <div>
+      <h1>Login</h1>
       <form action={handleLogin} className="sm-form">
         <div className="dfx-fields">
           <label htmlFor="email">Email</label>

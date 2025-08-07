@@ -27,7 +27,7 @@ const usePermissions = () => {
     return auth.user.id === creatorId ? true : false;
   }
 
-  return { hasRole, isRole, isOwner };
+  return { hasRole, isRole, isOwner, loggedIN };
 };
 
 export { usePermissions };
