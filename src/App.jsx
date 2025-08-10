@@ -13,6 +13,7 @@ import "./App.css";
 import Profile from "./Profile";
 import Dashboard from "./Dashboard";
 import ProtectedRoutes from "./ProtectedRoutes";
+import ReduxTodos from "./ReduxTodos";
 
 const router = createBrowserRouter([
   {
@@ -29,6 +30,7 @@ const router = createBrowserRouter([
       { path: "logout", element: <Logout /> },
       { path: "todoreducer", element: <Todoreducer /> },
       { path: "todo", element: <Todo /> },
+      { path: "redux-todos", element: <ReduxTodos /> },
 
       {
         element: <ProtectedRoutes allowedRoles={["admin"]} />,

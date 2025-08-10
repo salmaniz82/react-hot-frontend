@@ -33,7 +33,7 @@ export default function LayoutMain() {
           </li>
 
           <li>
-            <Link to="/todoreducer">Todo Reducer</Link>
+            <Link to="/redux-todos">REDUX TODO</Link>
           </li>
 
           {isRole("admin") && (
