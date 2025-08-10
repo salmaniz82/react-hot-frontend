@@ -6,7 +6,10 @@ export function useSliceRedux(sliceModule, selector) {
   const dispatch = useDispatch();
   const state = useSelector(selector);
 
-  const { default: _ignored, ...actions } = sliceModule;
+  const { default: _reducer, ...actions } = sliceModule;
+
+  console.log("checing actions before bind", actions);
+
   const boundActions = bindActionCreators(actions, dispatch);
 
   return [state, boundActions];

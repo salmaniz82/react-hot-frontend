@@ -1,11 +1,10 @@
 import { useRef, useEffect } from "react";
-import useTodosRedux from "./hooks/todos/useTodosRedux";
+import { useTodosRedux } from "./hooks/todos/useTodosRedux.js";
 
 const ReduxTodos = () => {
   const formRef = useRef();
-
-  const { Todos, todoActions } = useTodosRedux();
-  const { setTodos, addTodo, removeTodo, toggleTodo } = todoActions;
+  const [Todos, { addTodo, removeTodo, toggleTodo, setTodos }] =
+    useTodosRedux();
 
   useEffect(() => {
     const initialTodos = [
@@ -16,29 +15,23 @@ const ReduxTodos = () => {
   }, []);
 
   function todoDeleteHandler(todoId) {
-    const deleteArg = { id: todoId };
-    removeTodo(deleteArg);
+    removeTodo({ id: todoId });
   }
 
   function todoAddHandler(formData) {
     const title = formData.get("new-todo");
-
-    const addTodoArgs = {
+    addTodo({
       id: crypto.randomUUID(),
       title: title,
       status: false,
-    };
-
-    addTodo(addTodoArgs);
+    });
   }
 
   function todoToggleHandler(todoId, todoStatus) {
-    const toggleArgs = {
+    toggleTodo({
       id: todoId,
       status: !todoStatus,
-    };
-
-    toggleTodo(toggleArgs);
+    });
   }
 
   return (
