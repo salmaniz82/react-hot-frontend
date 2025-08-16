@@ -1,10 +1,16 @@
-import { useRef, useEffect } from "react";
+import { useRef, useEffect, useCallback } from "react";
 import { useTodosRedux } from "./hooks/todos/useTodosRedux.js";
 
 const ReduxTodos = () => {
   const formRef = useRef();
   const [Todos, { addTodo, removeTodo, toggleTodo, setTodos }] =
     useTodosRedux();
+
+  const doSomething = useCallback(() => {
+    console.log("this will do something");
+  }, []);
+
+  doSomething();
 
   useEffect(() => {
     const initialTodos = [

@@ -32,6 +32,7 @@ const AuthProvider = ({ children }) => {
       } catch (err) {
         // Could be 401/403 — no valid refresh token, just stay logged out
         console.log("Session restore failed:", err.message);
+        localStorage.removeItem("isLoggedIn");
       } finally {
         setLoading(false);
       }

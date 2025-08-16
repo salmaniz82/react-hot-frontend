@@ -36,6 +36,10 @@ export default function LayoutMain() {
             <Link to="/redux-todos">REDUX TODO</Link>
           </li>
 
+          <li>
+            <Link to="/optimize">Optimization</Link>
+          </li>
+
           {isRole("admin") && (
             <li>
               <Link to="/dashboard">Dashboard</Link>
