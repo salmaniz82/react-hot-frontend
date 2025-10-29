@@ -58,3 +58,42 @@ const AuthProvider = ({ children }) => {
 };
 
 export { AuthProvider, AuthContext };
+
+/*
+
+
+import { createContext, useState } from "react";
+export const ThemeContext = createContext();
+
+export const ThemeProvider = ({ children }) => {
+  // setting properties and methods inside provider
+  // wrapping provider component and passing values to expose for consumption in the context
+
+  const [theme, setTheme] = useState("light");
+  return (
+    <ThemeContext.Provider value={{ theme, setTheme }}>
+      {children}
+    </ThemeContext.Provider>
+  );
+};
+
+// usaage
+
+import { useContext } from "react";
+import { ThemeContext } from "/pathtocontext/ThemeContext.jsx";
+
+function Child() {
+  const { theme, setTheme } = useContext(ThemeContext);
+
+  return (
+    <>
+      <p>Current theme: {theme}</p>
+      <button onClick={() => setTheme(theme === "light" ? "dark" : "light")}>
+        Toggle Theme
+      </button>
+    </>
+  );
+}
+
+export default Child;
+*/
